@@ -144,3 +144,39 @@ return message: IMessage
 ***
 
 `'chatEnded'`  - fired when the user selects 'end chat' from the menu in the WebChat application
+
+***
+
+`'chatError'` - fired when WebChat hits a problem it can't recover from on its own, so that your page can react, for example by showing its own message or offering a restart. It is fired in SDK mode only, not when WebChat runs in an iframe.
+
+Returns the problem's source, a fixed description and, when there was one, the HTTP status:
+
+```typescript
+type ChatErrorSource = 'config' | 'send' | 'history' | 'restart' | 'server' | 'timeout'
+
+interface ChatErrorDetail {
+  source: ChatErrorSource
+  message: string // e.g. 'The message could not be sent (HTTP 500)'
+  status?: number // the HTTP status, when the problem was a failed request
+  element?: Element | null
+}
+```
+
+| `source` | When it fires |
+| --- | --- |
+| `config` | The chat configuration could not be loaded |
+| `send` | A message could not be sent |
+| `history` | The chat history could not be loaded |
+| `restart` | The chat could not be restarted |
+| `server` | The chat service could not process a message |
+| `timeout` | No reply arrived in time |
+
+The detail never includes the underlying error, your settings, request headers or keys.
+
+```typescript
+webchat.on('chatError', (e: CustomEvent) => {
+  if (e.detail.source === 'send') {
+    showBanner('Your message could not be sent. Please try again.')
+  }
+})
+```

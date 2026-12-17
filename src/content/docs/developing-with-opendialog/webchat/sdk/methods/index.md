@@ -102,6 +102,20 @@ The parameter `userId: 'string'` is only applicable where `clearUser === true` a
 .restart(true, settings, userId, openIntent)
 ```
 
+`restart()` returns a Promise. It resolves when OpenDialog has accepted the restart, not when the AI agent replies. It rejects with an `Error` if the restart fails, and in SDK mode a [`chatError`](/developing-with-opendialog/webchat/sdk/events) event with source `restart` fires too. If the restart fails, WebChat goes back to the user and settings it had before.
+
+If you call `restart()` while a restart is already running, you get the running restart's Promise, and the new arguments are ignored.
+
+```typescript
+try {
+  await webchat.restart(true, settings)
+} catch (e) {
+  // the chat could not be restarted
+}
+```
+
+If you neither await nor catch the Promise, a failed restart shows up as an unhandled rejection in the browser console.
+
 ***
 
 ## Open

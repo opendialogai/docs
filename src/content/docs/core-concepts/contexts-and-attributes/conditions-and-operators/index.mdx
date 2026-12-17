@@ -6,6 +6,20 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 Conditions are a way that attributes can be used to shape the flow of the conversation. These conditions are essentially asking a question. If the answer to that question is yes, then the message is eligible for use in the conversation. The various questions being asked are called Operations.
 
+## Setting up a condition
+
+A condition has three parts:
+
+* **Attribute**: the attribute to check, written as a single reference without curly braces, such as `user.email`. It can include keys and [filters](/core-concepts/contexts-and-attributes/attribute-filters), such as `user.profile['plans'] | count`. The editor suggests attributes, keys and filters as you type, and checks the reference. See [The Attribute Reference Editor](/core-concepts/contexts-and-attributes/attribute-reference-editor).
+* **Operation**: the question to ask about the attribute. The operations that take the attribute's kind of value are listed first. The rest are listed under **Doesn't take** followed by the kind, such as **Doesn't take string**.
+* **Value**: what to compare the attribute with, for operations that need one. It can include references to other attributes in curly braces, such as `{user.email_on_file | lowercase}`.
+
+![](~/assets/condition-reference.png)
+
+*A condition that checks whether `user.email` equals another attribute. The value's attribute isn't registered, so it gets a warning.*
+
+Saved conditions are shown as chips.
+
 ## Available operations on individual conditions
 
 <CardGrid>

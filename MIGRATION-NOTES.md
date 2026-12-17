@@ -2288,3 +2288,33 @@ describe a copy-based conversion that was later reversed to in-place:
 The screenshot at `~/assets/convert-to-chat-ui.png` is the scenario card with its dot menu
 open. It deliberately shows both affordances at once: the "Convert to Chat UI" item, and the
 deprecation warning icon on the card footer that the surrounding prose describes.
+
+## 2026-12-17 — First page added since the migration: the attribute reference editor
+
+`core-concepts/contexts-and-attributes/attribute-reference-editor` is the first new page since the
+GitBook conversion, so it adds a route the live sitemap doesn't have. Route parity is unaffected:
+every existing URL still resolves.
+
+`src/sidebar.generated.mjs` was edited by hand to add its entry after Attribute Management. Its
+header says "Do not edit", but `scripts/sidebar.mjs` reads `source/SUMMARY.md`, which is part of
+the frozen, git-ignored snapshot, so regenerating cannot pick up a new page. Hand edits to that
+file are now the way to add pages; the header comment is out of date.
+
+Hard rule 6 (do not edit prose) was set aside for this PR, with the product owner's agreement,
+because the 4.4 release changed what these pages describe. Pages whose prose changed:
+
+- `core-concepts/contexts-and-attributes/attribute-management`: rewritten around the new editor.
+  Its `#message-editor` and `#creating-a-new-dynamic-attribute` anchors are kept, because other
+  pages link to them.
+- `opendialog-platform/conversation-designer/message-design/using-attributes-in-messages`: the
+  "Message editor" section.
+- `core-concepts/contexts-and-attributes/conditions-and-operators`: a new "Setting up a condition"
+  section; the operation cards are unchanged.
+- `opendialog-platform/actions/actions-from-library/send-to-email-action`: the subject and message
+  take attribute references.
+- `developing-with-opendialog/webchat/sdk/events`: the `chatError` event.
+- `developing-with-opendialog/webchat/sdk/methods`: `restart()` returns a Promise.
+- `developing-with-opendialog/webchat/webchat-api`: the scenario comes from the header.
+
+New screenshots were taken from a local 4.4.0 stack and added to `src/assets` under descriptive
+names. The old Attribute Management screenshots are no longer referenced but were left in place.

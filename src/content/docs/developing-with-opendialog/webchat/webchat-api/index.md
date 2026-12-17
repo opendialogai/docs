@@ -21,6 +21,8 @@ You must also include the following user ID and scenario ID HTTP headers with ea
 
 These headers ensure users are authenticated and are properly directed to your AI agent.
 
+OpenDialog takes the scenario from the `OPENDIALOG-SCENARIO-ID` header. You don't need to repeat it in the message body as `content.user.custom.selected_scenario`. If you do send it there, it must match the header, or the request is rejected with a 422.
+
 :::note
 In order to POST messages you need a Bearer Token that is generated from within the OpenDialog application in Webchat Settings (it is the appKey in the embed code). 
 :::
