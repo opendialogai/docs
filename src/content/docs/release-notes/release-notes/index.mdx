@@ -5,6 +5,30 @@ description: Learn about our product's newest updates and enhancements that will
 
 import { LinkCard } from '@astrojs/starlight/components';
 
+## December 2026
+
+#### <mark style={{ color: 'purple' }}>One attribute editor everywhere</mark>
+
+Every field that takes an attribute now uses the same [attribute reference editor](/core-concepts/contexts-and-attributes/attribute-reference-editor): messages, prompts, conditions, webhooks, actions, button and form fields, and every attribute picker. As you type, it suggests contexts, attributes, the keys inside an attribute and the [filters](/core-concepts/contexts-and-attributes/attribute-filters) that fit. Each reference is checked as you go, so a mistyped context, a missing filter option or an attribute that isn't registered is underlined and explained before the conversation runs. If you save with a broken reference, you're told after the save. You can also create a missing attribute straight from the editor. Existing references load and work exactly as before.
+
+![](~/assets/attribute-reference-editor-problems.png)
+
+*The editor underlines two attributes that aren't registered and a filter that doesn't exist.*
+
+#### <mark style={{ color: 'purple' }}>Attribute shapes</mark>
+
+[Composite and collection attributes](/core-concepts/contexts-and-attributes/attributes) can now have a shape: a description of their structure, without any values. Paste a JSON Schema, or paste example JSON and OpenDialog builds the schema for you, when you create or edit the attribute. The shape is shown as a tree, and the attribute reference editor uses it to suggest keys and to warn about keys that don't exist. See [attribute shapes](/core-concepts/contexts-and-attributes/attribute-reference-editor#attribute-shapes).
+
+#### <mark style={{ color: 'purple' }}>Improvements</mark>
+
+* Webchat restarts are more reliable: a failed restart no longer leaves the chat stuck, repeated restarts no longer show messages twice, and restarting while the chat is still loading no longer stops it working
+* Websites that build on the webchat SDK can now listen for a [`chatError` event](/developing-with-opendialog/webchat/sdk/events) to find out when the chat hits a problem, and can wait for [`restart()`](/developing-with-opendialog/webchat/sdk/methods) to finish
+* The minimal webchat launcher now announces its visible title to screen readers and says whether the chat is open, and its drag handle stays at the bottom right when the title is shown
+* Analytics events are no longer lost on pages where other scripts have used up the browser's allowance for background requests
+* Opening a link to a workspace page while logged out now takes you back to that page after you log in
+* Printing a page no longer sends you to the small-screen warning
+* The [Chat API](/developing-with-opendialog/webchat/webchat-api) now reads the scenario from the `OPENDIALOG-SCENARIO-ID` header, so the scenario no longer has to be repeated in the request body
+
 
 ## October 2026
 

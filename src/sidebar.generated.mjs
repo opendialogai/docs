@@ -206,6 +206,10 @@ export default [
             "slug": "core-concepts/contexts-and-attributes/attribute-management"
           },
           {
+            "label": "The Attribute Reference Editor",
+            "slug": "core-concepts/contexts-and-attributes/attribute-reference-editor"
+          },
+          {
             "label": "Conditions and operators",
             "slug": "core-concepts/contexts-and-attributes/conditions-and-operators"
           },

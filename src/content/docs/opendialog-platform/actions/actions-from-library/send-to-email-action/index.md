@@ -40,11 +40,13 @@ Add an email address, subject line and body.
 
 You can use attributes in your message. Do make sure these attributes have values, e.g. you can set attribute values in buttons, or attribute values may be passed on through integrations. For more on attributes and values, visit the [Contexts and attributes](/core-concepts/contexts-and-attributes) section.
 
-![](~/assets/2023-11-10-14-24-27.png)
+The subject and message take attribute references in curly braces, such as `{user.first_name}`. As you type `{`, the editor suggests attributes and filters, and it underlines a reference with a problem. See [The Attribute Reference Editor](/core-concepts/contexts-and-attributes/attribute-reference-editor).
 
-*Send to email details*
+![](~/assets/send-to-email-fields.png)
 
-Save the action.
+*Send to email details, with attributes in the subject and message*
+
+Save the action. If a reference has an error, a message after the save tells you, and the action is still saved.
 
 Activate the action.
 

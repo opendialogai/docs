@@ -22,28 +22,34 @@ Note - If the attribute has no value or does not exist in the context given, the
 
 ### Message editor
 
-![](~/assets/group-3-1.png)
+The message editor suggests attributes and filters as you type, and checks each reference.
 
-*The attribute input field can be accessed within the message editor section of the conversation designer*
-
-To access the Attribute Management feature within the message editor for a given scenario:
+To add an attribute to a message:
 
 * Go to your workspace overview (Scenarios)
 * Select the scenario you would like to update
 * Select the message section under 'Design' in the left-hand menu
 * Select the message you would like to edit
 * Click within the 'Text' block for your chosen message
-* Activate Attribute Management by inputting an opening curly brace `{`
+* Type an opening curly brace `{` to see the contexts and attributes you can use, then choose one
+
+![](~/assets/attribute-reference-editor-suggestions.png)
+
+*Typing `{user.` lists the attributes in the user context.*
+
+The same editor is used in button labels, link URLs, image fields and form fields.
+
+If a reference has a problem, such as an attribute that isn't registered or a filter that doesn't exist, it is underlined and described under the field. You can still save the message.
 
 :::note
-For more information around using, creating and finding attributes within the message editor, follow this link to the[ Attribute Management](/core-concepts/contexts-and-attributes/attribute-management#message-editor) documentation
+For more information on suggestions, checks and creating attributes as you type, see [The Attribute Reference Editor](/core-concepts/contexts-and-attributes/attribute-reference-editor).
 :::
 
 ### Attribute Filters
 
 It may be necessary to filter or modify the value of an attribute before it is used in a message. To help with this, OpenDialog provides a number of built-in filters to use when referencing attributes in the message editor.
 
-Filters are applied to attributes using a pipe (`|`) and they can be chained together with the result of a filter being passed through into the next filter. For instance:
+Filters are applied to attributes using a pipe (`|`) and they can be chained together with the result of a filter being passed through into the next filter. When you type `|`, the editor lists the filters that take the attribute's kind of value. For instance:
 
 ```
 { user.age | number_to_words | uppercase_first }
